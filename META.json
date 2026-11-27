@@ -1,0 +1,20 @@
+{
+  "repo": "cement-sales-agent",
+  "packaged_at": "2026-11-27T13:49:23+08:00",
+  "sources": [
+    {
+      "src": "D:/Cement-SalesAgent/backend/app",
+      "as": "backend/app",
+      "files": 94,
+      "mb": 1.57
+    }
+  ],
+  "files": 94,
+  "mb": 1.57,
+  "note": "砼智销：销售对话 Agent 核心",
+  "secret_scan": {
+    "high": 0,
+    "low": 0
+  },
+  "policy": "白名单复制；排除 .env/密钥/DB/权重/媒体；复制后做敏感扫描，高危命中即中止。"
+}

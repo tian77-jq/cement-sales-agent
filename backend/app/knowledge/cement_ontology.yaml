@@ -1,0 +1,315 @@
+# Cement Domain Ontology — 水泥行业领域本体
+#
+# Phase: Knowledge Intelligence Upgrade
+# Scope: Cement-SalesAgent only. This file is read-only domain knowledge used by
+#        the ontology loader, query expansion, Industry Evidence Card builder and
+#        the Sales Reasoning Layer. It never rewrites Knowledge-Base metadata and
+#        never stores customer-specific facts.
+#
+# Compatibility note: the four headline problem classes below are the ones
+# required by the competition brief. Additional "extended: true" entries exist
+# only so that labels already produced by the existing requirement extractor
+# (e.g. 生产自动化不足) still canonicalize cleanly.
+version: 1
+domain: cement_industry
+
+production_stages:
+  - canonical: 采矿
+    aliases: [采矿, 矿山, 矿山开采, 石灰石矿山, 数字化矿山, 矿山系统]
+  - canonical: 原料制备
+    aliases: [原料制备, 原料破碎, 破碎, 配料, 原料磨, 预均化]
+  - canonical: 生料粉磨
+    aliases: [生料粉磨, 生料制备, 生料磨, 生料均化, 均化]
+  - canonical: 熟料烧成
+    aliases: [熟料烧成, 烧成, 煅烧, 回转窑, 熟料冷却, 篦冷机, 预热器, 分解炉, 窑系统]
+  - canonical: 水泥粉磨
+    aliases: [水泥粉磨, 粉磨, 水泥磨, 磨机, 辊压机, 选粉]
+  - canonical: 包装运输
+    aliases: [包装运输, 包装, 仓储, 物流, 发运, 装车]
+
+equipment:
+  - canonical: 回转窑
+    stage: 熟料烧成
+    aliases: [回转窑, 窑, 窑头, 窑尾, 窑筒体]
+  - canonical: 球磨机
+    stage: 水泥粉磨
+    aliases: [球磨机, 磨机, 水泥磨, 生料磨, 管磨机, 立磨, 粉磨机]
+  - canonical: 辊压机
+    stage: 水泥粉磨
+    aliases: [辊压机, 挤压机, 辊压]
+  - canonical: 预热器
+    stage: 熟料烧成
+    aliases: [预热器, 分解炉, 旋风筒, 预热器系统]
+  - canonical: 篦冷机
+    stage: 熟料烧成
+    aliases: [篦冷机, 冷却机, 熟料冷却机]
+  - canonical: 风机
+    extended: true
+    stage: 熟料烧成
+    aliases: [风机, 高温风机, 循环风机, 篦冷机风机]
+  - canonical: 输送设备
+    extended: true
+    stage: 包装运输
+    aliases: [输送设备, 皮带, 输送机, 提升机, 拉链机]
+  - canonical: 质量控制设备
+    extended: true
+    aliases: [质量控制设备, 在线检测, 取样, 荧光分析仪, 粒度分析仪]
+  - canonical: 矿山设备
+    extended: true
+    stage: 采矿
+    aliases: [矿山设备, 矿山系统, 破碎机, 钻机, 矿车]
+
+problems:
+  - canonical: 能耗高
+    internal: 能耗偏高
+    aliases: [能耗高, 能耗偏高, 煤耗高, 煤耗偏高, 煤耗, 电耗高, 电耗偏高, 电耗, 耗电, 耗煤, 高耗, 能源消耗, 节能, 节能降耗, 单位能耗, 用能]
+  - canonical: 停机
+    internal: 设备频繁停机或故障
+    aliases: [停机, 故障, 跳停, 跳闸, 非计划停机, 维修, 报警, 振动异常, 振动偏高, 设备健康, 突发故障]
+  - canonical: 质量波动
+    internal: 产品质量或指标波动
+    aliases: [质量波动, 质量, 强度波动, 熟料强度, 抗压强度, 合格率, 波动, 指标不稳, 游离钙]
+  - canonical: 产量不足
+    internal: 产能或生产效率问题
+    aliases: [产量不足, 产量, 产能, 日产, 生产效率, 台时产量, 减产]
+  - canonical: 生产自动化不足
+    internal: 生产自动化不足
+    extended: true
+    aliases: [自动化不足, 智能制造, 数字化矿山, 数字化转型, 数据利用率低, 人工经验]
+
+indicators:
+  - canonical: 煤耗
+    aliases: [煤耗, 标准煤耗, 热耗, 燃料消耗, 吨熟料煤耗]
+  - canonical: 电耗
+    aliases: [电耗, 综合电耗, 工序电耗, 吨水泥电耗, 耗电]
+  - canonical: 熟料强度
+    aliases: [熟料强度, 强度, 28天强度, 抗压强度, 强度波动]
+  - canonical: 运转率
+    aliases: [运转率, 设备运转率, 可用率, 非计划停机率, 停机率]
+  - canonical: 温度
+    extended: true
+    aliases: [温度, 窑温, 窑尾温度, 二次风温, 篦冷机温度, 筒体温度]
+  - canonical: 风量
+    extended: true
+    aliases: [风量, 一次风, 二次风, 三次风, 通风]
+  - canonical: 振动
+    extended: true
+    aliases: [振动, 振动值, 振动频谱, 轴承振动]
+  - canonical: 电流
+    extended: true
+    aliases: [电流, 主机电流, 电机电流, 功率]
+  - canonical: 细度
+    extended: true
+    aliases: [细度, 比表面积, 筛余]
+  - canonical: 生料率值
+    extended: true
+    aliases: [率值, 生料率值, 饱和比, 硅率, 铝率]
+
+capabilities:
+  - canonical: 智能制造
+    aliases: [智能制造, 生产协同, 智能工厂, 智能生产, 数字化工厂]
+  - canonical: 设备预测维护
+    aliases: [设备预测维护, 预测性维护, 预测维护, 设备远程运维, 状态监测, 振动分析, 设备健康管理, 智能巡检, 故障预警]
+  - canonical: 数字化矿山
+    aliases: [数字化矿山, 智能矿山, 矿山数字化, 数字矿山]
+  - canonical: 工艺优化
+    aliases: [工艺优化, 烧成优化, 生产过程优化, 生产过程控制, 专家自动操作, 智能质量控制, 燃烧控制]
+
+# Bounded query expansions: user wording -> retrieval vocabulary.
+# Kept explicit (not auto-generated) so the expansion stays auditable.
+query_expansion:
+  能耗高: [煤耗, 热效率, 烧成优化, 燃烧控制, 能源管理, 电耗, 节能]
+  停机: [设备停机, 预测维护, 状态监测, 振动分析, 设备健康管理, 故障预警, 巡检, 检修]
+  质量波动: [质量控制, 熟料强度, 在线检测, 过程参数, 生料率值, 质量管理]
+  产量不足: [产能, 运转率, 台时产量, 生产瓶颈, 工艺参数]
+  生产自动化不足: [智能制造, 数字化, 数据采集, 系统集成, 数据治理]
+  采矿: [数字化矿山, 智能矿山, 配矿, 爆破管理, 矿山调度]
+  熟料烧成: [窑系统, 热工制度, 燃烧控制, 预热器, 篦冷机, 余热利用]
+  生料粉磨: [生料磨, 选粉效率, 循环负荷, 研磨体级配, 电耗]
+  水泥粉磨: [水泥磨, 辊压机, 比表面积, 配比, 电耗]
+  包装运输: [发运, 装车, 仓储, 物流]
+
+# Causal knowledge rules. A rule only contributes cause / direction / required
+# data / capability names when the retrieved evidence text supports it; the
+# Sales Reasoning Layer enforces that grounding independently of this file.
+knowledge_rules:
+  - id: kiln_energy
+    label: 回转窑烧成能耗
+    when: {problem: 能耗高, stage: 熟料烧成, equipment: 回转窑}
+    cause: 窑系统热效率下降，燃烧控制与余热利用仍依赖人工经验
+    solution_direction: 烧成智能优化
+    required_data: [窑尾温度, 二次风温, 煤耗, 风量, 窑速]
+    indicators: [煤耗]
+    capabilities: [工艺优化, 智能制造]
+    capability_labels: [窑系统能耗监测与基线核对, 烧成过程优化评估]
+    keywords: [煤耗, 热效率, 燃烧, 窑, 能耗, 烧成, 预热器, 分解炉, 余热]
+  - id: kiln_energy_generic
+    label: 烧成环节能耗
+    when: {problem: 能耗高, stage: 熟料烧成}
+    cause: 熟料烧成热耗偏高，热工制度与用能结构缺少量化基线
+    solution_direction: 烧成热工制度优化
+    required_data: [熟料煤耗, 窑温, 风量, 熟料产量]
+    indicators: [煤耗]
+    capabilities: [工艺优化]
+    capability_labels: [窑系统能耗监测, 烧成热工制度评估]
+    keywords: [煤耗, 热耗, 能源, 能耗, 烧成, 熟料, 窑]
+  - id: raw_mill_energy
+    label: 生料粉磨电耗
+    when: {problem: 能耗高, stage: 生料粉磨}
+    cause: 生料粉磨系统选粉效率与研磨体级配不匹配，循环负荷偏高
+    solution_direction: 粉磨系统工艺优化
+    required_data: [生料磨电耗, 台时产量, 选粉机电流, 循环负荷, 细度]
+    indicators: [电耗]
+    capabilities: [工艺优化]
+    capability_labels: [生料粉磨电耗诊断, 粉磨系统工艺优化评估]
+    keywords: [电耗, 粉磨, 生料, 磨机, 选粉, 循环负荷, 能耗]
+  - id: cement_mill_energy
+    label: 水泥粉磨电耗
+    when: {problem: 能耗高, stage: 水泥粉磨}
+    cause: 水泥粉磨配比、比表面积控制与辊压机做功不匹配，电耗偏高
+    solution_direction: 粉磨系统工艺优化
+    required_data: [水泥磨电耗, 比表面积, 配比, 台时产量, 辊压机压力]
+    indicators: [电耗]
+    capabilities: [工艺优化, 智能制造]
+    capability_labels: [水泥粉磨电耗诊断, 配比与细度协同优化]
+    keywords: [电耗, 粉磨, 水泥磨, 辊压机, 比表面积, 细度, 能耗]
+  - id: energy_generic
+    label: 通用能耗问题
+    when: {problem: 能耗高}
+    cause: 用能结构与主要耗能设备缺少系统监测和能耗基线
+    solution_direction: 能源管理与能效基线诊断
+    required_data: [电耗, 煤耗, 能源计量, 产量]
+    indicators: [煤耗, 电耗]
+    capabilities: [工艺优化, 智能制造]
+    capability_labels: [能源管理能力评估, 能耗监测与基线核对]
+    keywords: [能耗, 能源, 煤耗, 电耗, 节能, 能效]
+  - id: kiln_downtime
+    label: 回转窑停机
+    when: {problem: 停机, stage: 熟料烧成, equipment: 回转窑}
+    cause: 结圈、耐火材料或传动与轴承异常，且缺少在线状态监测与预警
+    solution_direction: 设备预测维护与烧成工艺协同优化
+    required_data: [窑筒体温度, 主电机电流, 振动, 窑速, 检修记录]
+    indicators: [运转率]
+    capabilities: [设备预测维护, 工艺优化]
+    capability_labels: [回转窑状态监测与预测维护, 结圈与热工制度评估]
+    keywords: [停机, 故障, 结圈, 振动, 状态监测, 预测, 运维, 检修, 耐火, 回转窑]
+  - id: mill_downtime
+    label: 磨机停机
+    when: {problem: 停机, stage: 水泥粉磨}
+    cause: 磨机轴承与减速机磨损、润滑不良，振动异常未及时预警
+    solution_direction: 设备状态监测与预测维护
+    required_data: [轴承振动, 轴承温度, 主电机电流, 润滑记录]
+    indicators: [运转率]
+    capabilities: [设备预测维护]
+    capability_labels: [球磨机状态监测与预测维护, 轴承振动分析]
+    keywords: [停机, 故障, 振动, 轴承, 润滑, 磨机, 状态监测, 运维]
+  - id: cooler_downtime
+    label: 篦冷机停机
+    when: {problem: 停机, equipment: 篦冷机}
+    cause: 篦板磨损、液压系统故障与热工波动叠加，导致非计划停机
+    solution_direction: 设备预测维护与热工优化
+    required_data: [篦下压力, 液压系统数据, 篦板温度, 振动]
+    indicators: [运转率]
+    capabilities: [设备预测维护, 工艺优化]
+    capability_labels: [篦冷机状态监测与热工优化]
+    keywords: [停机, 篦冷机, 冷却机, 故障, 状态监测, 运维, 热工]
+  - id: downtime_generic
+    label: 通用设备停机
+    when: {problem: 停机}
+    cause: 缺少设备状态监测与故障预警，维修以事后抢修为主
+    solution_direction: 设备状态监测与预测维护
+    required_data: [振动, 温度, 电流, 维修记录, 备件消耗]
+    indicators: [运转率]
+    capabilities: [设备预测维护]
+    capability_labels: [设备状态监测, 预测性维护]
+    keywords: [停机, 故障, 运维, 运行维护, 维修, 监测, 巡检, 预警, 振动]
+  - id: kiln_quality
+    label: 熟料质量波动
+    when: {problem: 质量波动, stage: 熟料烧成}
+    cause: 生料率值波动、窑况与热工制度不稳、熟料冷却制度波动
+    solution_direction: 烧成质量控制与工艺参数优化
+    required_data: [熟料强度, 游离钙, 生料率值, 窑温, 篦冷机温度]
+    indicators: [熟料强度]
+    capabilities: [工艺优化, 智能制造]
+    capability_labels: [熟料质量在线监测, 烧成质量数据关联分析]
+    keywords: [质量, 强度, 率值, 游离钙, 波动, 熟料, 冷却, 烧成]
+  - id: cement_quality
+    label: 水泥质量波动
+    when: {problem: 质量波动, stage: 水泥粉磨}
+    cause: 配比与细度控制波动、混合材质量不稳定
+    solution_direction: 配比与细度协同的工艺优化
+    required_data: [比表面积, 细度, 配比, 强度, 混合材数据]
+    indicators: [熟料强度, 细度]
+    capabilities: [工艺优化, 智能制造]
+    capability_labels: [水泥质量数据追踪, 配比与细度协同优化]
+    keywords: [质量, 强度, 细度, 比表面积, 配比, 波动, 水泥]
+  - id: quality_generic
+    label: 通用质量波动
+    when: {problem: 质量波动}
+    cause: 过程参数与质量指标之间缺少可追溯的数据关联
+    solution_direction: 质量数据追溯与过程参数优化
+    required_data: [质量检测数据, 过程参数, 检验台账]
+    indicators: [熟料强度]
+    capabilities: [工艺优化, 智能制造]
+    capability_labels: [质量数据追踪, 过程参数与质量关联分析]
+    keywords: [质量, 检测, 强度, 波动, 过程参数, 检验]
+  - id: mining_digital
+    label: 数字化矿山
+    when: {stage: 采矿}
+    cause: 采配矿与运输调度依赖人工经验，矿山数据未贯通
+    solution_direction: 数字化矿山建设
+    required_data: [钻孔与爆破数据, 配矿品位, 运输调度, 设备位置]
+    indicators: []
+    capabilities: [数字化矿山, 智能制造]
+    capability_labels: [数字化矿山能力评估, 矿山生产数据基础治理]
+    keywords: [矿山, 采矿, 配矿, 爆破, 运输, 数字化矿山, 智能矿山, 调度]
+  - id: capacity_kiln
+    label: 窑系统产量不足
+    when: {problem: 产量不足, stage: 熟料烧成}
+    cause: 窑运转率与热工制度受限，结圈或预热器结皮造成减产
+    solution_direction: 窑系统产能与工艺优化
+    required_data: [运转率, 台时产量, 窑温, 分解炉温度, 结皮记录]
+    indicators: [运转率]
+    capabilities: [工艺优化, 智能制造]
+    capability_labels: [窑系统产能诊断, 运转率提升评估]
+    keywords: [产量, 产能, 运转率, 台时产量, 结圈, 减产, 窑]
+  - id: capacity_generic
+    label: 通用产量不足
+    when: {problem: 产量不足}
+    cause: 设备利用率与关键工艺参数未达到最优组合
+    solution_direction: 产能瓶颈诊断与工艺参数优化
+    required_data: [台时产量, 设备运转率, 关键工艺参数]
+    indicators: [运转率]
+    capabilities: [工艺优化]
+    capability_labels: [产能瓶颈诊断, 设备运转率分析]
+    keywords: [产量, 产能, 运转率, 台时产量, 效率, 瓶颈]
+  - id: data_foundation_no_dcs
+    label: 无DCS的数据基础
+    when: {constraint: 无DCS}
+    cause: 基础自动化与计量不完善，缺少可用于分析的实时数据
+    solution_direction: 生产数据基础治理
+    required_data: [基础计量器具, 人工台账电子化, 关键工艺参数采集]
+    indicators: []
+    capabilities: [智能制造, 工艺优化]
+    capability_labels: [生产数据基础治理, 关键参数采集方案评估]
+    keywords: [DCS, 计量, 台账, 数据采集, 数据治理, 基础自动化]
+  - id: dcs_utilization
+    label: 已有DCS但利用率低
+    when: {constraint: 已有DCS}
+    cause: 已有DCS数据未做工艺关联分析，存在数据孤岛
+    solution_direction: 工艺优化与数据治理
+    required_data: [DCS测点清单, 历史趋势数据, 工艺参数, 质量数据]
+    indicators: []
+    capabilities: [智能制造, 工艺优化]
+    capability_labels: [DCS数据资产梳理, 工艺参数关联分析]
+    keywords: [DCS, 数据利用率, 数据孤岛, 测点, 历史趋势, 系统集成]
+  - id: automation_smart_manufacturing
+    label: 生产自动化与智能制造
+    when: {problem: 生产自动化不足}
+    cause: 关键工序依赖人工经验，生产数据未形成闭环
+    solution_direction: 智能制造生产协同
+    required_data: [工序数据采集, 系统集成清单, 关键工序参数]
+    indicators: []
+    capabilities: [智能制造]
+    capability_labels: [智能制造生产协同能力, 生产过程智能优化能力]
+    keywords: [智能制造, 自动化, 数字化, 数据, 生产协同, 系统集成]

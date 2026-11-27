@@ -1,0 +1,26 @@
+# Phase 6 · 销售知识反馈闭环 schema（只形成候选，不自动生效）
+version: 1
+fields:
+  - conversation_id
+  - customer_question
+  - customer_profile
+  - agent_solution
+  - customer_response
+  - human_modified_solution
+  - accept_status
+  - failure_reason
+  - knowledge_update_type
+cases:
+  accepted_case: 客户接受，沉淀为行业案例候选
+  failed_case: 客户拒绝或方案失败，记录 failure_reason 形成改进候选
+  modified_case: 客户或人工改写方案，以改写结果形成方案候选
+update_types:
+  - constraint_update
+  - solution_update
+  - case_candidate
+  - faq_candidate
+  - data_requirement_update
+guardrails:
+  - 不自动修改模型
+  - 不自动改变 Decision Policy
+  - 只形成知识资产候选，需人工确认后写入方案卡/案例卡/FAQ

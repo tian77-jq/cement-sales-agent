@@ -1,0 +1,9 @@
+# Phase 5C · 实施知识层（只读，定性描述，不含收益数字）
+version: 1
+domain: cement_industry
+implementation:
+  - {id: IMP01, name: 现场诊断与基线标定, phase: 第一阶段, duration: 短周期, prerequisites: 工艺参数可获取 现场配合, deliverables: [现状基线 数据清单 差距分析], constraints: 需短时停机或利用检修窗口}
+  - {id: IMP02, name: 数据采集与台账电子化, phase: 第一阶段, duration: 短周期, prerequisites: 测点与计量清单确认, deliverables: [采集方案 电子台账 数据质量报告], constraints: 需现场施工与网络条件}
+  - {id: IMP03, name: 试点验证与参数调优, phase: 第二阶段, duration: 中期, prerequisites: 基线数据可用 工艺人员参与, deliverables: [调优方案 回归验证记录 操作规程], constraints: 调整期窑况或工序波动}
+  - {id: IMP04, name: 系统集成与能力上线, phase: 第三阶段, duration: 中长期, prerequisites: 主数据与接口确认 跨部门协同, deliverables: [接口规范 上线方案 培训移交], constraints: 工期与预算规模较大}
+  - {id: IMP05, name: 运行复盘与持续优化, phase: 第四阶段, duration: 持续, prerequisites: 运行数据可回溯, deliverables: [复盘报告 优化清单 验收记录], constraints: 需长期运行数据积累}

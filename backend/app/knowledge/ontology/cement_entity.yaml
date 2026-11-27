@@ -1,0 +1,35 @@
+# Cement Industry Ontology v2 · Entity layer (read-only, Cement-SalesAgent only)
+version: 2
+domain: cement_industry
+equipment:
+  - {name: 回转窑, type: kiln, production_stage: 熟料烧成, aliases: [回转窑, 窑, 窑系统], indicators: [煤耗, 热效率, 温度, 窑速]}
+  - {name: 球磨机, type: grinding_machine, production_stage: 水泥粉磨, aliases: [球磨机, 磨机, 水泥磨, 生料磨], indicators: [电耗, 台时产量, 细度]}
+  - {name: 辊压机, type: roller_press, production_stage: 水泥粉磨, aliases: [辊压机, 挤压机], indicators: [电耗, 辊压, 比表面积]}
+  - {name: 篦冷机, type: clinker_cooler, production_stage: 熟料烧成, aliases: [篦冷机, 冷却机], indicators: [二次风温, 篦下压力, 冷却效率]}
+  - {name: 预热器, type: preheater, production_stage: 熟料烧成, aliases: [预热器, 分解炉, 旋风筒], indicators: [温度, 压力, 氧含量]}
+  - {name: DCS, type: control_system, production_stage: 全流程, aliases: [DCS, 集散控制系统], indicators: [测点覆盖率, 数据利用率]}
+  - {name: MES, type: manufacturing_execution_system, production_stage: 全流程, aliases: [MES, 生产执行系统], indicators: [计划达成率, 工单闭环率]}
+  - {name: PLC, type: controller, production_stage: 全流程, aliases: [PLC, 可编程控制器], indicators: [控制回路投用率]}
+  - {name: 传感器, type: sensor, production_stage: 全流程, aliases: [传感器, 仪表, 计量器具], indicators: [数据采集覆盖率, 计量准确率]}
+  - {name: 余热锅炉, type: waste_heat_boiler, production_stage: 熟料烧成, aliases: [余热锅炉, AQC, SP炉], indicators: [发电量, 进出口温度]}
+  - {name: 矿山设备, type: mining_equipment, production_stage: 采矿, aliases: [矿山设备, 采矿设备, 运输设备, 破碎机, 矿车], indicators: [配矿合格率, 运输效率]}
+  - {name: 质量控制设备, type: quality_instrument, production_stage: 水泥粉磨, aliases: [质量控制设备, 在线检测, 荧光分析仪], indicators: [合格率, 熟料强度]}
+problem:
+  - {name: 能耗升高, aliases: [能耗升高, 能耗高, 能耗偏高, 煤耗升高, 煤耗高, 煤耗偏高, 电耗升高, 电耗高, 电耗偏高, 热耗高, 热耗偏高], indicators: [煤耗, 电耗, 热效率]}
+  - {name: 设备停机, aliases: [设备停机, 停机, 非计划停机, 跳停, 跳闸, 老停, 常停, 经常停, 频繁停机, 总停], indicators: [运转率, MTBF, 非计划停机率]}
+  - {name: 设备故障, aliases: [设备故障, 故障, 报警, 振动异常, 轴承损坏], indicators: [故障率, 维修成本]}
+  - {name: 质量波动, aliases: [质量波动, 质量不稳, 强度波动, 游离钙高, 合格率低, 检测滞后, 质量检测], indicators: [熟料强度, 合格率, 游离钙]}
+  - {name: 产量不足, aliases: [产量不足, 产能不足, 台时产量低, 减产, 日产下降], indicators: [台时产量, 运转率]}
+  - {name: 自动化不足, aliases: [自动化不足, 数据利用率低, 靠人工经验, 人工台账, 纸质台账, 数据孤岛, 人工经验, 数字化矿山, 智能矿山, 矿山数字化, 数据未贯通, 没打通, 未打通, 数据未闭环, 系统未集成, 没有DCS, 无DCS], indicators: [数据采集覆盖率, 数据利用率]}
+solution:
+  - {name: 烧成智能优化, requires: [煤耗, 温度, 风量, DCS数据]}
+  - {name: 能源管理, requires: [分项电耗, 分项煤耗, 产量数据]}
+  - {name: 粉磨系统优化, requires: [台时产量, 电耗, 细度]}
+  - {name: 预测性维护, requires: [设备运行数据, 振动数据, 温度数据]}
+  - {name: 状态监测, requires: [振动数据, 电流数据, 运行日志]}
+  - {name: 数字化矿山, requires: [设备联网, 生产数据, 配矿数据]}
+  - {name: 智能质量控制, requires: [在线检测数据, 率值数据, 检验台账]}
+  - {name: MES集成, requires: [MES工单, 接口清单, 主数据口径]}
+  - {name: DCS优化, requires: [DCS测点清单, 历史趋势, 工艺参数]}
+  - {name: 余热发电优化, requires: [余热锅炉温度, 流量, 发电量]}
+  - {name: 低碳生产, requires: [排放数据, 脱硝参数, 替代燃料数据]}

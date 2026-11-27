@@ -1,0 +1,10 @@
+# Phase 5B · 产品/能力映射层：能力 -> 方案 -> 适用 -> 输入 -> 输出 -> 边界
+# 只描述能力与边界，不承诺效果数字，不生成虚假 SKU。
+version: 1
+domain: cement_industry
+products:
+  - {id: P01, name: 设备健康管理平台, capability: 设备预测维护, maps_to: [S05, S06], applies_to: [回转窑, 球磨机, 辊压机, 篦冷机, 风机], inputs: [振动, 温度, 电流, 点检记录], outputs: [异常预警, 维修建议, 健康评分, 检修窗口建议], boundary: 需要设备数据接入与测点部署，预警规则需现场标定}
+  - {id: P02, name: 窑系统能耗优化包, capability: 工艺优化, maps_to: [S01, S02, S03], applies_to: [回转窑, 预热器, 篦冷机], inputs: [煤耗, 温度, 风量, 氧含量, 产量], outputs: [能耗基线, 燃烧调优建议, 余热利用评估], boundary: 需要工艺参数与产量数据，效果以现场基线为准}
+  - {id: P03, name: 智能质量控制平台, capability: 智能制造, maps_to: [S09], applies_to: [质量控制设备, 球磨机, 回转窑], inputs: [在线检测数据, 率值, 配料记录, 强度], outputs: [质量追溯, 波动预警, 配比建议], boundary: 需检测设备与数据接口，不替代化验规程}
+  - {id: P04, name: 生产数据基础治理包, capability: 智能制造, maps_to: [S10, S11], applies_to: [DCS, MES, PLC, 传感器], inputs: [测点清单, 台账, 接口现状], outputs: [数据采集方案, 台账电子化, 数据质量报告], boundary: 需现场施工与停机窗口，不改变既有控制系统逻辑}
+  - {id: P05, name: 数字化矿山调度平台, capability: 数字化矿山, maps_to: [S12], applies_to: [矿山设备], inputs: [爆破记录, 品位数据, 运输调度], outputs: [配矿建议, 调度优化, 矿山数据看板], boundary: 依赖矿区网络与设备条件，分期建设}

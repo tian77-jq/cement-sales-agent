@@ -1,0 +1,405 @@
+{
+  "version": 1,
+  "domain": "cement_industry",
+  "note": "水泥知识图谱（只读）：设备 → 问题 → 原因 → 需要数据 → 解决方向 → 能力。仅用于 Cement-SalesAgent 分析与话术，不修改 Knowledge-Base。",
+  "equipment": [
+    {
+      "id": "rotary_kiln",
+      "name": "回转窑",
+      "stage": "熟料烧成",
+      "aliases": [
+        "回转窑",
+        "窑",
+        "窑系统"
+      ],
+      "problems": [
+        {
+          "id": "kiln_energy",
+          "problem": "能耗高",
+          "aliases": [
+            "煤耗",
+            "热耗",
+            "能耗",
+            "热效率"
+          ],
+          "causes": [
+            "热效率下降",
+            "燃烧控制不稳定",
+            "余热利用不足"
+          ],
+          "required_data": [
+            "窑尾温度",
+            "二次风温",
+            "煤耗",
+            "风量",
+            "窑速"
+          ],
+          "solution_directions": [
+            "烧成智能优化",
+            "能源管理与能效基线"
+          ],
+          "capabilities": [
+            "工艺优化",
+            "智能制造"
+          ]
+        },
+        {
+          "id": "kiln_downtime",
+          "problem": "停机",
+          "aliases": [
+            "停机",
+            "故障",
+            "结圈",
+            "耐火材料"
+          ],
+          "causes": [
+            "结圈结皮",
+            "耐火材料损伤",
+            "传动与轴承异常"
+          ],
+          "required_data": [
+            "窑筒体温度",
+            "主电机电流",
+            "振动",
+            "检修记录"
+          ],
+          "solution_directions": [
+            "设备预测维护",
+            "烧成工艺协同优化"
+          ],
+          "capabilities": [
+            "设备预测维护",
+            "工艺优化"
+          ]
+        },
+        {
+          "id": "kiln_quality",
+          "problem": "质量波动",
+          "aliases": [
+            "质量",
+            "强度",
+            "游离钙",
+            "率值"
+          ],
+          "causes": [
+            "生料率值波动",
+            "窑况与热工制度不稳定",
+            "冷却制度波动"
+          ],
+          "required_data": [
+            "熟料强度",
+            "游离钙",
+            "生料率值",
+            "窑温",
+            "篦冷机温度"
+          ],
+          "solution_directions": [
+            "烧成质量控制与工艺参数优化"
+          ],
+          "capabilities": [
+            "工艺优化",
+            "智能制造"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ball_mill",
+      "name": "球磨机",
+      "stage": "水泥粉磨",
+      "aliases": [
+        "球磨机",
+        "磨机",
+        "水泥磨",
+        "生料磨"
+      ],
+      "problems": [
+        {
+          "id": "mill_energy",
+          "problem": "能耗高",
+          "aliases": [
+            "电耗",
+            "粉磨电耗",
+            "台时产量"
+          ],
+          "causes": [
+            "选粉效率与研磨体级配不匹配",
+            "循环负荷偏高"
+          ],
+          "required_data": [
+            "磨机电耗",
+            "台时产量",
+            "选粉机电流",
+            "循环负荷",
+            "细度"
+          ],
+          "solution_directions": [
+            "粉磨系统工艺优化"
+          ],
+          "capabilities": [
+            "工艺优化"
+          ]
+        },
+        {
+          "id": "mill_downtime",
+          "problem": "停机",
+          "aliases": [
+            "停机",
+            "故障",
+            "跳停"
+          ],
+          "causes": [
+            "轴承磨损",
+            "润滑不良",
+            "振动异常未预警"
+          ],
+          "required_data": [
+            "轴承振动",
+            "轴承温度",
+            "主电机电流",
+            "润滑记录"
+          ],
+          "solution_directions": [
+            "设备状态监测与预测维护"
+          ],
+          "capabilities": [
+            "设备预测维护"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "roller_press",
+      "name": "辊压机",
+      "stage": "水泥粉磨",
+      "aliases": [
+        "辊压机",
+        "挤压机"
+      ],
+      "problems": [
+        {
+          "id": "roller_energy",
+          "problem": "能耗高",
+          "aliases": [
+            "电耗",
+            "比表面积",
+            "做功"
+          ],
+          "causes": [
+            "工作压力与料层不匹配",
+            "做功分配不合理"
+          ],
+          "required_data": [
+            "辊压机压力",
+            "料层厚度",
+            "辊缝",
+            "比表面积",
+            "电耗"
+          ],
+          "solution_directions": [
+            "辊压机与磨机做功优化"
+          ],
+          "capabilities": [
+            "工艺优化"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "preheater",
+      "name": "预热器",
+      "stage": "熟料烧成",
+      "aliases": [
+        "预热器",
+        "分解炉",
+        "旋风筒"
+      ],
+      "problems": [
+        {
+          "id": "preheater_blockage",
+          "problem": "停机",
+          "aliases": [
+            "结皮",
+            "堵塞",
+            "阻力"
+          ],
+          "causes": [
+            "生料成分波动",
+            "局部温度过高",
+            "还原气氛"
+          ],
+          "required_data": [
+            "各级旋风筒温度与压力",
+            "分解炉温度",
+            "窑尾氧含量"
+          ],
+          "solution_directions": [
+            "热工制度与通风优化",
+            "结皮趋势预警"
+          ],
+          "capabilities": [
+            "工艺优化",
+            "智能制造"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clinker_cooler",
+      "name": "篦冷机",
+      "stage": "熟料烧成",
+      "aliases": [
+        "篦冷机",
+        "冷却机"
+      ],
+      "problems": [
+        {
+          "id": "cooler_efficiency",
+          "problem": "能耗高",
+          "aliases": [
+            "二次风温",
+            "冷却效率",
+            "篦板"
+          ],
+          "causes": [
+            "篦板磨损",
+            "料层厚度不均",
+            "液压系统波动"
+          ],
+          "required_data": [
+            "篦下压力",
+            "篦板温度",
+            "二次风温",
+            "料层厚度"
+          ],
+          "solution_directions": [
+            "篦冷机风量与篦速优化"
+          ],
+          "capabilities": [
+            "工艺优化",
+            "设备预测维护"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fan",
+      "name": "风机",
+      "stage": "熟料烧成",
+      "aliases": [
+        "风机",
+        "循环风机",
+        "高温风机"
+      ],
+      "problems": [
+        {
+          "id": "fan_downtime",
+          "problem": "停机",
+          "aliases": [
+            "停机",
+            "故障",
+            "振动"
+          ],
+          "causes": [
+            "叶轮磨损",
+            "轴承异常",
+            "动平衡失衡"
+          ],
+          "required_data": [
+            "振动",
+            "轴承温度",
+            "电流",
+            "风量"
+          ],
+          "solution_directions": [
+            "设备状态监测与预测维护"
+          ],
+          "capabilities": [
+            "设备预测维护"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quality_control",
+      "name": "质量控制设备",
+      "stage": "水泥粉磨",
+      "aliases": [
+        "质量控制",
+        "在线检测",
+        "荧光分析"
+      ],
+      "problems": [
+        {
+          "id": "quality_online",
+          "problem": "质量波动",
+          "aliases": [
+            "质量",
+            "率值",
+            "配料",
+            "细度"
+          ],
+          "causes": [
+            "检测滞后",
+            "人工配料",
+            "过程参数与质量未关联"
+          ],
+          "required_data": [
+            "在线检测数据",
+            "生料率值",
+            "配料记录",
+            "强度与游离钙"
+          ],
+          "solution_directions": [
+            "智能质量控制闭环"
+          ],
+          "capabilities": [
+            "智能制造",
+            "工艺优化"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mining_equipment",
+      "name": "矿山设备",
+      "stage": "采矿",
+      "aliases": [
+        "矿山设备",
+        "矿山",
+        "采矿",
+        "破碎机"
+      ],
+      "problems": [
+        {
+          "id": "mining_digital",
+          "problem": "生产自动化不足",
+          "aliases": [
+            "数字化矿山",
+            "配矿",
+            "爆破",
+            "调度"
+          ],
+          "causes": [
+            "采配矿依赖人工经验",
+            "数据未贯通",
+            "运输调度粗放"
+          ],
+          "required_data": [
+            "钻孔与爆破记录",
+            "配矿品位",
+            "运输调度",
+            "设备位置"
+          ],
+          "solution_directions": [
+            "数字化矿山建设"
+          ],
+          "capabilities": [
+            "数字化矿山",
+            "智能制造"
+          ]
+        }
+      ]
+    }
+  ]
+}

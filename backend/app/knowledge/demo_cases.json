@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "note": "竞赛演示模式固定三案例（只读）。用于现场一键演示，不写入知识库。",
+  "cases": [
+    {
+      "id": "kiln_saving",
+      "name": "回转窑节能",
+      "message": "我们水泥厂回转窑煤耗偏高，目前有DCS温度和风量数据，希望降低煤耗。",
+      "expect": {
+        "scenario": "回转窑能耗",
+        "grounded": true,
+        "capability_keywords": [
+          "能耗",
+          "烧成",
+          "优化",
+          "能源"
+        ],
+        "min_evidence": 1
+      }
+    },
+    {
+      "id": "predictive_maintenance",
+      "name": "设备预测维护",
+      "message": "我们想做设备预测性维护、状态监测、振动分析和设备健康管理，目前只有事后维修记录且缺少故障预警，回转窑经常停机。",
+      "expect": {
+        "scenario": "预测维护",
+        "grounded": true,
+        "capability_keywords": [
+          "监测",
+          "预测",
+          "维护"
+        ],
+        "min_evidence": 1
+      }
+    },
+    {
+      "id": "digital_mining",
+      "name": "数字化矿山",
+      "message": "我们矿山设备管理粗放，采矿配矿和运输调度靠人工经验，想建设数字化矿山。",
+      "expect": {
+        "scenario": "数字化矿山",
+        "grounded": false,
+        "expect_abstain": true,
+        "capability_keywords": [],
+        "min_evidence": 0
+      }
+    }
+  ]
+}
